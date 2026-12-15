@@ -89,6 +89,17 @@
           "txtFile": "Book/Elevation to Krishna Consciousness/C6_Taking to Krsna Consciousness.txt"
         }
       ]
+    },
+    {
+      "bookId": "Krishna Consciousness The Matchless Gift",
+      "bookName": "Krishna ConsciousnessThe Matchless Gift",
+      "chapters": [
+        {
+          "chapterId": "mg-01",
+          "chapterName": "C1: Spiritual Knowledge Through Krishna",
+          "txtFile": "Book/Krishna ConsciousnessThe Matchless GiftC1_Spiritual Knowledge Through Krishna.txt/"
+        }
+      ]
     }
   ]
 }
