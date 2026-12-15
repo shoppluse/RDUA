@@ -92,17 +92,17 @@
     },
     {
       "bookId": "Krishna Consciousness The Matchless Gift",
-      "bookName": "Krishna ConsciousnessThe Matchless Gift",
+      "bookName": "Krishna Consciousness: The Matchless Gift",
       "chapters": [
         {
           "chapterId": "mg-01",
           "chapterName": "C1: Spiritual Knowledge Through Krishna",
-          "txtFile": "Book/Krishna ConsciousnessThe Matchless Gift/C1_Spiritual Knowledge Through Krishna.txt/"
+          "txtFile": "Book/Krishna Consciousness The Matchless Gift/C1_Spiritual Knowledge Through Krishna.txt"
         },
         {
           "chapterId": "mg-02",
           "chapterName": "C2: Getting Out the Material Mire",
-          "txtFile": "Book/Krishna ConsciousnessThe Matchless Gift/C2_Getting Out the Material Mire.txt/"
+          "txtFile": "Book/Krishna Consciousness The Matchless Gift/C2_Getting Out the Material Mire.txt"
         }
       ]
     }
