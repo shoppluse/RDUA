@@ -103,6 +103,31 @@
           "chapterId": "mg-02",
           "chapterName": "C2: Getting Out the Material Mire",
           "txtFile": "Book/Krishna Consciousness The Matchless Gift/C2_Getting Out the Material Mire.txt"
+        },
+         {
+          "chapterId": "mg-03",
+          "chapterName": "C3: Learning to Love",
+          "txtFile": "Book/Krishna Consciousness The Matchless Gift/C3_Learning to Love.txt"
+        },
+         {
+          "chapterId": "mg-04",
+          "chapterName": "C4: Learning Tapasya, Self-Control",
+          "txtFile": "Book/Krishna Consciousness The Matchless Gift/C4_Learning Tapasya, Self-Control.txt"
+        },
+         {
+          "chapterId": "mg-05",
+          "chapterName": "C5: Learning Steadiness in Krishna Consciousness",
+          "txtFile": "Book/Krishna Consciousness The Matchless Gift/C5_Learning Steadiness in Krishna Consciousness.txt"
+        },
+         {
+          "chapterId": "mg-06",
+          "chapterName": "C6: Transcending Designations and Problems",
+          "txtFile": "Book/Krishna Consciousness The Matchless Gift/C6_Transcending Designations and Problems.txt"
+        },
+         {
+          "chapterId": "mg-07",
+          "chapterName": "C7: The Matchless Gift: Liberation in Krishna Consciousness",
+          "txtFile": "Book/Krishna Consciousness The Matchless Gift/C7_The Matchless Gift: Liberation in Krishna Consciousness.txt"
         }
       ]
     }
