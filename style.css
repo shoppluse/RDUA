@@ -704,7 +704,8 @@ header {
 .reading-panel {
   flex: 1;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  position: relative;
   border: 3px solid var(--border-color);
   background: #ffffff;
   min-height: 0;
@@ -719,17 +720,92 @@ header {
   overflow-y: auto;
   background: #ffffff;
   color: #1c1917;
+  scrollbar-width: none;
 }
 
 .reading-area::-webkit-scrollbar {
-  width: 8px;
+  display: none;
 }
-.reading-area::-webkit-scrollbar-track {
-  background: #f1f5f9;
+
+/* ==========================================================================
+   5B. VERTICAL READING SCALE
+   ========================================================================== */
+.vertical-scale {
+  width: 28px;
+  background: #fafaf9;
+  border-left: 2px solid #e7e5e4;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 16px 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  user-select: none;
 }
-.reading-area::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+
+.scale-track {
+  width: 6px;
+  height: 100%;
+  background: #e7e5e4;
   border-radius: 4px;
+  position: relative;
+}
+
+.scale-fill {
+  width: 100%;
+  height: 0%;
+  background: var(--accent-gold-metallic);
+  border-radius: 4px;
+  transition: height 0.05s linear;
+}
+
+.scale-indicator {
+  position: absolute;
+  top: 0%;
+  right: 12px;
+  transform: translateY(-50%);
+  background: var(--accent-saffron);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, top 0.05s linear;
+}
+
+.vertical-scale:hover .scale-indicator,
+.vertical-scale.active .scale-indicator {
+  opacity: 1;
+}
+
+.scale-ticks {
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+  padding-right: 2px;
+}
+
+.scale-ticks .tick {
+  width: 5px;
+  height: 1px;
+  background: #a8a29e;
+}
+
+.scale-ticks .tick.major {
+  width: 9px;
+  height: 2px;
+  background: #44403c;
 }
 
 .paragraph-block {
