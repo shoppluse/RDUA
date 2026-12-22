@@ -26,6 +26,9 @@ const displayClock = document.getElementById('displayClock');
 const displayDate = document.getElementById('displayDate');
 const timeProgressFill = document.getElementById('timeProgressFill');
 const readingContainer = document.getElementById('readingContainer');
+const verticalScale = document.getElementById('verticalScale');
+const scaleFill = document.getElementById('scaleFill');
+const scaleIndicator = document.getElementById('scaleIndicator');
 const welcomeContainer = document.getElementById('welcomeContainer');
 const dashboardGrid = document.getElementById('dashboardGrid');
 const mediaPanel = document.getElementById('mediaPanel');
@@ -51,7 +54,6 @@ function updateHeaderMarquee(element, text) {
   element.classList.remove('marquee-active');
   element.style.transform = 'translateX(0%)';
 
-  // Allow DOM to compute bounding box
   requestAnimationFrame(() => {
     const container = element.parentElement;
     if (!container) return;
@@ -60,10 +62,8 @@ function updateHeaderMarquee(element, text) {
     const textWidth = element.scrollWidth;
 
     if (textWidth > containerWidth) {
-      const overflowDistance = textWidth - containerWidth + 15; // 15px safety margin
+      const overflowDistance = textWidth - containerWidth + 15;
       const scrollPercentage = (overflowDistance / textWidth) * 100;
-      
-      // Calculate speed: 30px per second for smooth reading
       const duration = Math.max(6, Math.round(overflowDistance / 25));
 
       element.style.setProperty('--scroll-distance', `-${scrollPercentage}%`);
@@ -134,6 +134,8 @@ async function loadCurrentChapter() {
     dashboardGrid.style.display = 'flex';
 
     renderContinuousReading();
+    readingContainer.scrollTop = 0;
+    updateVerticalScale();
     if (readingData.length > 0) activateParagraph(0);
   } catch (error) {
     console.error("Error loading chapter text file:", error);
@@ -596,6 +598,54 @@ function stopAutoCount() {
 document.getElementById("minutesInput").addEventListener("input", calculateBeadInterval);
 document.getElementById("secondsInput").addEventListener("input", calculateBeadInterval);
 
+// ==========================================================================
+// 7B. VERTICAL READING SCALE LOGIC
+// ==========================================================================
+function updateVerticalScale() {
+  if (!readingContainer || !scaleFill || !scaleIndicator) return;
+
+  const scrollTop = readingContainer.scrollTop;
+  const maxScroll = readingContainer.scrollHeight - readingContainer.clientHeight;
+  const percent = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+
+  scaleFill.style.height = `${percent}%`;
+  scaleIndicator.style.top = `${percent}%`;
+  scaleIndicator.textContent = `${Math.round(percent)}%`;
+}
+
+if (readingContainer) {
+  readingContainer.addEventListener('scroll', updateVerticalScale);
+}
+
+if (verticalScale) {
+  let isDraggingScale = false;
+
+  const jumpToScalePosition = (e) => {
+    const rect = verticalScale.getBoundingClientRect();
+    const padding = 16;
+    const usableHeight = rect.height - (padding * 2);
+    const clickY = e.clientY - rect.top - padding;
+    const ratio = Math.min(1, Math.max(0, clickY / usableHeight));
+    const maxScroll = readingContainer.scrollHeight - readingContainer.clientHeight;
+    readingContainer.scrollTop = ratio * maxScroll;
+  };
+
+  verticalScale.addEventListener('mousedown', (e) => {
+    isDraggingScale = true;
+    verticalScale.classList.add('active');
+    jumpToScalePosition(e);
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (isDraggingScale) jumpToScalePosition(e);
+  });
+
+  window.addEventListener('mouseup', () => {
+    isDraggingScale = false;
+    verticalScale.classList.remove('active');
+  });
+}
+
 // Re-check marquee width when screen resizes
 window.addEventListener('resize', () => {
   if (selectedBookIndex !== -1) {
@@ -604,6 +654,7 @@ window.addEventListener('resize', () => {
     if (currentBook) updateHeaderMarquee(bookTitleText, currentBook.bookName);
     if (currentChapter) updateHeaderMarquee(chapterTitleText, currentChapter.chapterName);
   }
+  updateVerticalScale();
 });
 
 // ==========================================================================
